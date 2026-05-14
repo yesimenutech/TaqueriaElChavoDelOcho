@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Meta Tags -->
+    <meta name="description" content="Auténtica comida mexicana a domicilio. Disfruta de la mejor experiencia culinaria con sabores tradicionales y servicio rápido.">
+    <meta name="keywords" content="comida mexicana, restaurante, tacos, burritos, delivery, comida a domicilio">
+    <meta name="author" content="Restaurant Pronto">
+    <meta property="og:title" content="Restaurant – Mexican Food & Delivery">
+    <meta property="og:description" content="Descubre el verdadero sabor de México en un ambiente cálido y moderno.">
+    <meta property="og:type" content="website">
+
+    <title>Restaurant – Mexican Food & Delivery</title>
+    
+    <link rel="icon" id="favicon" type="image/png" href="https://res.cloudinary.com/dbbjxhvz5/image/upload/v1778776890/g56dt0jgdn2eugb3pq8d.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Reset and Base Styles */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #FBBF24; /* Amarillo vibrante */
+            --color-primary-hover: #D97706;
+            --color-secondary: #16A34A; /* Verde temático */
+            --color-secondary-hover: #15803D;
+            --color-text-dark: #292524;
+            --color-text-light: #57534E;
+            --color-white: #ffffff;
+            --color-background-inner: rgba(255, 253, 245, 0.96); /* Blanco crema transparente para legibilidad sobre la madera */
+            --color-footer: #14532D; /* Verde oscuro para footer */
+            --font-serif: 'PT Serif', Georgia, serif;
+            --font-sans: 'Open Sans', Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--color-text-dark);
+            /* Temática Madera */
+            background-color: #8b5a2b; 
+            background-image: url('https://www.transparenttextures.com/patterns/wood-pattern.png');
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 15px;
+            position: relative;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Barriles Caricatura Decorativos */
+        .barrel-decor {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            background-image: url('https://img.icons8.com/color/96/wooden-beer-keg.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            z-index: 5;
+            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.3));
+        }
+        .barrel-tl { top: -35px; left: 20px; transform: rotate(-15deg); }
+        .barrel-br { bottom: -35px; right: 20px; transform: rotate(15deg); }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--color-white);
+            z-index: 1000;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-bottom: 4px solid var(--color-secondary);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-family: var(--font-sans);
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--color-secondary);
+            letter-spacing: 0.5px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-link {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--color-secondary);
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--color-primary-hover);
+        }
+
+        .navbar-toggler {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .toggler-icon {
+            width: 25px;
+            height: 2px;
+            background-color: var(--color-secondary);
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 80vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url('https://res.cloudinary.com/dbbjxhvz5/image/upload/v1777151404/yiebnrm6l10wizbcdbp2.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            border-bottom: 8px solid var(--color-primary);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(20, 83, 45, 0.6); /* Verde superpuesto */
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: var(--color-white);
+            padding: 0 20px;
+            max-width: 900px;
+        }
+
+        .hero-subtitle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            font-family: var(--font-sans);
+            font-size: 16px;
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+
+        .hero-logo-container {
+            margin-bottom: 30px;
+        }
+
+        .hero-logo {
+            max-height: 220px;
+            width: auto;
+            display: block;
+            margin: 0 auto;
+            border: 3px solid var(--color-primary);
+            border-radius: 50%;
+            background: #fff;
+            padding: 5px;
+        }
+
+        .hero-title {
+            font-family: var(--font-serif);
+            font-size: 72px;
+            font-style: italic;
+            font-weight: 400;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            color: var(--color-primary);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .hero-address {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--color-white);
+            margin-top: 15px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: 36px;
+            font-style: italic;
+            font-weight: 700;
+            color: var(--color-secondary);
+            margin-bottom: 10px;
+        }
+
+        .section-title.centered {
+            text-align: center;
+        }
+
+        .section-subtitle-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .section-subtitle-container.centered {
+            justify-content: center;
+        }
+
+        .line-small {
+            width: 40px;
+            height: 3px;
+            background-color: var(--color-primary);
+        }
+
+        .section-subtitle {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--color-primary-hover);
+        }
+
+        /* Content Sections Base */
+        .content-section {
+            background-color: var(--color-background-inner);
+            padding: 80px 0;
+            position: relative;
+            margin: 40px auto;
+            max-width: 1200px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border-top: 5px solid var(--color-primary);
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .about-text p {
+            color: var(--color-text-light);
+            margin-bottom: 15px;
+            line-height: 1.8;
+            font-weight: 600;
+        }
+
+        .about-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 3px solid var(--color-secondary);
+        }
+
+        /* Gallery Section */
+        #gallery-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 40px;
+            justify-content: center;
+        }
+        .gallery-img {
+            width: calc(33.333% - 14px);
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 3px solid var(--color-primary);
+            transition: transform 0.3s;
+        }
+        .gallery-img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Info Section */
+        .info-box {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--color-white);
+            padding: 50px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border-radius: 8px;
+            text-align: center;
+            border: 2px dashed var(--color-secondary);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .info-item h4 {
+            font-family: var(--font-serif);
+            font-size: 22px;
+            font-style: italic;
+            color: var(--color-secondary);
+            margin-bottom: 15px;
+        }
+
+        .info-item p {
+            color: var(--color-text-light);
+            font-size: 16px;
+            line-height: 1.6;
+            font-weight: 600;
+        }
+
+        /* Delivery Section */
+        .delivery-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .delivery-text p {
+            color: var(--color-text-light);
+            margin-bottom: 15px;
+            line-height: 1.8;
+            font-weight: 600;
+        }
+
+        .delivery-image-container {
+            position: relative;
+        }
+
+        .delivery-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 4px solid var(--color-primary);
+        }
+
+        /* Footer */
+        .site-footer {
+            background-color: var(--color-footer);
+            padding: 60px 0;
+            color: #d1d5db;
+            border-top: 5px solid var(--color-primary);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-title {
+            font-family: var(--font-serif);
+            font-size: 24px;
+            font-style: italic;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 15px;
+        }
+
+        .footer-col p {
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-grid, .delivery-grid { grid-template-columns: 1fr; }
+            .about-images, .delivery-image-container { order: -1; }
+            .info-grid { grid-template-columns: 1fr; gap: 40px; }
+        }
+
+        @media (max-width: 768px) {
+            .navbar-toggler { display: flex; }
+            .nav-menu {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background-color: var(--color-white);
+                padding: 20px;
+                gap: 15px;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+                border-bottom: 4px solid var(--color-secondary);
+            }
+            .nav-menu.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            .gallery-img { width: calc(50% - 10px); }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .about-images { grid-template-columns: 1fr; }
+            .about-image { height: 250px; }
+            .barrel-decor { width: 50px; height: 50px; }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-content { animation: fadeInUp 1s ease-out; }
+
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: var(--color-secondary); border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--color-primary); }
+    </style>
+
+    <script>
+        // Eliminado promo y catering del STATE.
+        window.MENU_TECH_STATE = {
+            "lang": "es",
+            "showReservations": true,
+            "showAbout": true,
+            "showPromo": false,
+            "showGallery": true,
+            "showCatering": false,
+            "showInfo": true,
+            "showDelivery": true,
+            "cuid": "95a17753-3c5a-4976-9f36-52879a1f85fd",
+            "ruid": "d35fe63e-19bc-4f63-9dbd-eb2ec483a939",
+            "title": "Taqueria el chavo del ocho",
+            "logoImg": "https://res.cloudinary.com/dbbjxhvz5/image/upload/v1778776890/g56dt0jgdn2eugb3pq8d.png",
+            "heroAddress": "364 Wilmington Pike, A-6, Glen Mills, PA, 19342",
+            "heroImg": "https://res.cloudinary.com/dbbjxhvz5/image/upload/v1778776885/xpzxtiw4pbokxp3vm5r6.png",
+            "aboutImg1": "https://res.cloudinary.com/dbbjxhvz5/image/upload/v1778776968/onrjo5s7cyrnw2mdsvax.jpg",
+            "aboutImg2": "https://res.cloudinary.com/dbbjxhvz5/image/upload/v1778776977/vmgmijgkostywddktfr0.jpg",
+            "deliveryImg": "https://res.cloudinary.com/dbbjxhvz5/image/upload/v1778777206/tdck7gmjeey2wjkqkzlw.jpg",
+            "gallery": [
+                "https://res.cloudinary.com/dbbjxhvz5/image/upload/v1778776989/uokzmxhvqmi8gtmmavfk.png",
+                "https://res.cloudinary.com/dbbjxhvz5/image/upload/v1778776995/fxtu5zyclgjsvc53y9d0.jpg",
+                "https://res.cloudinary.com/dbbjxhvz5/image/upload/v1778777012/aimbqixyvsnqyx1vic4t.jpg",
+                "https://res.cloudinary.com/dbbjxhvz5/image/upload/v1778777022/hsevrpvjgixzwfdck7sf.jpg",
+                "https://res.cloudinary.com/dbbjxhvz5/image/upload/v1778777027/hlh8ubxvlowit7xptfa4.jpg",
+                "https://res.cloudinary.com/dbbjxhvz5/image/upload/v1778777032/emmlkkvl0wv2ujquztxq.png",
+                "https://res.cloudinary.com/dbbjxhvz5/image/upload/v1778777044/jr7fpaha9gpzky2nezze.png",
+                "https://res.cloudinary.com/dbbjxhvz5/image/upload/v1778777065/nlcrnkesmb8wsjgfsscd.jpg",
+                "https://res.cloudinary.com/dbbjxhvz5/image/upload/v1778777072/d5pawlax7dg8gekbioiq.png"
+            ],
+            "contact": {
+                "phone": "610-358-0800",
+                "address": "364 Wilmington Pike, A-6, Glen Mills, PA, 19342",
+                "hours": "Monday: Closed\nTuesday to Saturday: 10:00 AM – 8:00 PM\nSunday: 10:00 AM – 6:00 PM"
+            },
+            "socials": [
+                {"platform": "instagram", "url": "#"},
+                {"platform": "facebook", "url": "https://www.facebook.com/p/Taqueria-el-chavo-del-ocho-61557091411286/"}
+            ],
+            "paragraphs": {
+                "about": "Welcome to Taqueria El Chavo del Ocho, an authentic Mexican taqueria inspired by childhood memories, culture, and tradition. Our dream began on March 4th, 2024, and officially opened on April 21st, 2024, in Pennsylvania, created by young Mexican entrepreneurs passionate about sharing their roots.\n\nInspired by the beloved character El Chavo del Ocho, our goal is to make every guest relive special childhood memories while enjoying a modern and unique dining experience. Our cuisine represents the authentic flavors of Puebla, Mexico, especially from our hometown of San Antonio Tlatenco, bringing family recipes, tradition, and a truly unique seasoning to every dish.\n\nAt Taqueria El Chavo del Ocho, we proudly serve 100% authentic Mexican food — not Tex-Mex — highlighting the true flavors of Mexico with quality ingredients and traditional recipes. Our mission is to share our culture, traditions, and the authentic taste of Mexican cuisine with every customer.",
+                "delivery": "Discover the true taste of Mexico in a warm and modern atmosphere.\n\nWhen you want to get served like a king then food delivery from our restaurant will be your best choice.\n\nSimply select Delivery at the checkout screen and enjoy."
+            },
+            "titles": {
+                "about-title": "We are Taqueria El Chavo del Ocho",
+                "about-subtitle": "About Us",
+                "gallery-title": "Delicious Mexican Food",
+                "gallery-subtitle": "Love At First Bite",
+                "delivery-title": "Come Enjoy With Us!",
+                "delivery-subtitle": "Get Served Like a King",
+                "info-title": "Information",
+                "info-subtitle": "Visit Us"
+            },
+            "info": {
+                "hours": "Monday: Closed\nTuesday to Saturday: 10:00 AM – 8:00 PM\nSunday: 10:00 AM – 6:00 PM",
+                "phone": "610-358-0800",
+                "address": "364 Wilmington Pike, A-6, Glen Mills, PA, 19342"
+            }
+        };
+    </script>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="navbar-brand" id="nav-brand">Taqueria el chavo del ocho</a>
+            <button class="navbar-toggler" id="navbar-toggler" aria-label="Toggle navigation">
+                <span class="toggler-icon"></span>
+                <span class="toggler-icon"></span>
+                <span class="toggler-icon"></span>
+            </button>
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" data-es="Inicio" data-en="Home">Inicio</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#gallery-section" class="nav-link" data-es="Galería" data-en="Gallery">Galería</a>
+                </li>
+                <li class="nav-item" style="display: flex; align-items: center; gap: 10px; margin-left: 10px; border-left: 2px solid var(--color-primary); padding-left: 20px;">
+                    <span id="lang-es" style="cursor: pointer; font-weight: 700; color: var(--color-secondary); font-size: 14px;">ES</span>
+                    <span style="color: var(--color-text-light);">|</span>
+                    <span id="lang-en" style="cursor: pointer; font-weight: 400; color: #999; font-size: 14px;">EN</span>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-logo-container">
+                <img src="https://res.cloudinary.com/dbbjxhvz5/image/upload/v1778776890/g56dt0jgdn2eugb3pq8d.png" id="hero-logo" alt="Logo" class="hero-logo">
+            </div>
+            <h2 class="hero-subtitle">
+                <span></span>
+            </h2>
+            <div class="hero-buttons">
+                <!-- 1. Script Motor Menutech -->
+                <script src="https://www.fbgcdn.com/embedder/js/ewm2.js"></script>
+
+                <!-- 2. Librería Menutech -->
+                <script src="https://menutech.xyz/menutechUI.min.js"></script>
+
+                <!-- 3. Botones Personalizados -->
+                <menutech-orders id="hero-orders" cuid="95a17753-3c5a-4976-9f36-52879a1f85fd" ruid="d35fe63e-19bc-4f63-9dbd-eb2ec483a939" background="#16A34A" color="#ffffff" data-glf-cuid="95a17753-3c5a-4976-9f36-52879a1f85fd" data-glf-ruid="d35fe63e-19bc-4f63-9dbd-eb2ec483a939">
+                </menutech-orders>
+
+                <div id="hero-reservations-wrapper" style="display: inline-block;">
+                    <menutech-reservations id="hero-reservations" cuid="95a17753-3c5a-4976-9f36-52879a1f85fd" ruid="d35fe63e-19bc-4f63-9dbd-eb2ec483a939" background="#FBBF24" color="#292524" data-glf-cuid="95a17753-3c5a-4976-9f36-52879a1f85fd" data-glf-ruid="d35fe63e-19bc-4f63-9dbd-eb2ec483a939" data-glf-reservation="true">
+                    </menutech-reservations>
+                </div>
+
+                <script>
+                setTimeout(() => { if(window.glfBindButtons) window.glfBindButtons(); }, 1000);
+                </script>
+            </div>
+            <p class="hero-address" id="hero-address" data-es="364 Wilmington Pike, A-6, Glen Mills, PA, 19342" data-en="364 Wilmington Pike, A-6, Glen Mills, PA, 19342">364 Wilmington Pike, A-6, Glen Mills, PA, 19342</p>
+        </div>
+    </header>
+
+    <!-- About Us Section -->
+    <section class="about-section content-section" id="about-section">
+        <div class="barrel-decor barrel-tl"></div>
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text">
+                    <h2 class="section-title" id="about-title" data-es="Somos Taqueria El Chavo del Ocho" data-en="We are Taqueria El Chavo del Ocho">Somos Taqueria El Chavo del Ocho</h2>
+                    <span class="section-subtitle-container">
+                        <span class="line-small"></span>
+                        <span class="section-subtitle" id="about-subtitle" data-es="Sobre Nosotros" data-en="About Us">Sobre Nosotros</span>
+                    </span>
+                    <p id="about-p1" data-es="Bienvenido a Taqueria El Chavo del Ocho, una auténtica taquería mexicana inspirada en recuerdos de la infancia, cultura y tradición. Nuestro sueño comenzó el 4 de marzo de 2024, creado por jóvenes emprendedores apasionados por compartir sus raíces." data-en="Welcome to Taqueria El Chavo del Ocho, an authentic Mexican taqueria inspired by childhood memories, culture, and tradition. Our dream began on March 4th, 2024, created by young Mexican entrepreneurs passionate about sharing their roots.">Bienvenido a Taqueria El Chavo del Ocho...</p>
+                    
+                    <p id="about-p2" data-es="Inspirados en el querido personaje El Chavo del Ocho, nuestro objetivo es hacer que cada invitado reviva recuerdos especiales mientras disfruta de una experiencia gastronómica única. Nuestra cocina representa los sabores auténticos de Puebla, México." data-en="Inspired by the beloved character El Chavo del Ocho, our goal is to make every guest relive special childhood memories while enjoying a unique dining experience. Our cuisine represents the authentic flavors of Puebla, Mexico.">Inspirados en el querido personaje...</p>
+                    
+                    <p id="about-p3" data-es="En Taqueria El Chavo del Ocho, servimos con orgullo comida 100% mexicana auténtica (no Tex-Mex), destacando los verdaderos sabores de México con ingredientes de calidad y recetas tradicionales." data-en="At Taqueria El Chavo del Ocho, we proudly serve 100% authentic Mexican food — not Tex-Mex — highlighting the true flavors of Mexico with quality ingredients and traditional recipes.">En Taqueria El Chavo del Ocho...</p>
+                </div>
+                <div class="about-images">
+                    <img id="about-img-1" src="https://res.cloudinary.com/dbbjxhvz5/image/upload/v1778776968/onrjo5s7cyrnw2mdsvax.jpg" alt="Mexican Food" class="about-image">
+                    <img id="about-img-2" src="https://res.cloudinary.com/dbbjxhvz5/image/upload/v1778776977/vmgmijgkostywddktfr0.jpg" alt="Traditional Mexican Dish" class="about-image">
+                </div>
+            </div>
+        </div>
+        <div class="barrel-decor barrel-br"></div>
+    </section>
+
+    <!-- Delicious Mexican Food / Gallery Section -->
+    <section class="gallery-section content-section" id="gallery-section">
+        <div class="container">
+            <h2 class="section-title centered" id="gallery-title" data-es="Deliciosa Comida Mexicana" data-en="Delicious Mexican Food">Deliciosa Comida Mexicana</h2>
+            <span class="section-subtitle-container centered">
+                <span class="line-small"></span>
+                <span class="section-subtitle" id="gallery-subtitle" data-es="Amor al Primer Bocado" data-en="Love At First Bite">Amor al Primer Bocado</span>
+            </span>
+            
+            <div id="gallery-container">
+                <!-- Gallery items injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Section -->
+    <section class="info-section content-section" id="info-section">
+        <div class="barrel-decor barrel-tl"></div>
+        <div class="container">
+            <div class="info-box">
+                <h2 class="section-title centered" id="info-title" data-es="Información" data-en="Information">Información</h2>
+                <span class="section-subtitle-container centered">
+                    <span class="line-small"></span>
+                    <span class="section-subtitle" id="info-subtitle" data-es="Visítanos" data-en="Visit Us">Visítanos</span>
+                </span>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <h4 data-es="Horarios" data-en="Opening Hours">Horarios</h4>
+                        <p id="info-hours" data-es="Lunes: Cerrado<br>Martes a Sábado: 10:00 AM – 8:00 PM<br>Domingo: 10:00 AM – 6:00 PM" data-en="Monday: Closed<br>Tuesday to Saturday: 10:00 AM – 8:00 PM<br>Sunday: 10:00 AM – 6:00 PM">Lunes: Cerrado<br>Martes a Sábado: 10:00 AM – 8:00 PM<br>Domingo: 10:00 AM – 6:00 PM</p>
+                    </div>
+                    <div class="info-item">
+                        <h4 data-es="Teléfono" data-en="Phone">Teléfono</h4>
+                        <p id="info-phone" data-es="610-358-0800" data-en="610-358-0800">610-358-0800</p>
+                    </div>
+                    <div class="info-item">
+                        <h4 data-es="Dirección" data-en="Address">Dirección</h4>
+                        <p id="info-address" data-es="364 Wilmington Pike, A-6, Glen Mills, PA, 19342" data-en="364 Wilmington Pike, A-6, Glen Mills, PA, 19342">364 Wilmington Pike, A-6, Glen Mills, PA, 19342</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="barrel-decor barrel-br"></div>
+    </section>
+
+    <!-- Food Delivery Section -->
+    <section class="delivery-section content-section" id="delivery-section">
+        <div class="container">
+            <div class="delivery-grid">
+                <div class="delivery-text">
+                    <h2 class="section-title" id="delivery-title" data-es="¡Ven a Disfrutar con Nosotros!" data-en="Come Enjoy With Us!">¡Ven a Disfrutar con Nosotros!</h2>
+                    <span class="section-subtitle-container">
+                        <span class="line-small"></span>
+                        <span class="section-subtitle" id="delivery-subtitle" data-es="Se Atendido Como Un Rey" data-en="Get Served Like a King">Se Atendido Como Un Rey</span>
+                    </span>
+                    <p id="delivery-p1" data-es="Descubre el verdadero sabor de México en un ambiente cálido y moderno." data-en="Discover the true taste of Mexico in a warm and modern atmosphere.">Descubre el verdadero sabor de México en un ambiente cálido y moderno.</p>
+                </div>
+                <div class="delivery-image-container">
+                    <img id="delivery-image" src="https://res.cloudinary.com/dbbjxhvz5/image/upload/v1778777206/tdck7gmjeey2wjkqkzlw.jpg" alt="Delivery" class="delivery-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4 class="footer-title" data-es="Contáctanos" data-en="Contact Us">Contáctanos</h4>
+                    <p id="footer-address" data-es="364 Wilmington Pike, A-6, Glen Mills, PA, 19342" data-en="364 Wilmington Pike, A-6, Glen Mills, PA, 19342">364 Wilmington Pike, A-6, Glen Mills, PA, 19342</p>
+                    <p id="footer-phone" data-es="Teléfono: 610-358-0800" data-en="Phone: 610-358-0800">Teléfono: 610-358-0800</p>
+                    <div id="social-icons" style="margin-top: 20px; display: flex; justify-content: center; gap: 15px;">
+                        <!-- Social Networks dynamically added here -->
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title" data-es="Horarios" data-en="Opening Hours">Horarios</h4>
+                    <p id="footer-hours" data-es="Lunes: Cerrado<br>Martes a Sábado: 10:00 AM – 8:00 PM<br>Domingo: 10:00 AM – 6:00 PM" data-en="Monday: Closed<br>Tuesday to Saturday: 10:00 AM – 8:00 PM<br>Sunday: 10:00 AM – 6:00 PM">Lunes: Cerrado<br>Martes a Sábado: 10:00 AM – 8:00 PM<br>Domingo: 10:00 AM – 6:00 PM</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const SOCIAL_ICONS = {
+            instagram: `<svg style="width:28px;height:28px;fill:currentColor" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>`,
+            facebook: `<svg style="width:28px;height:28px;fill:currentColor" viewBox="0 0 24 24"><path d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96A10 10 0 0 0 22 12.06C22 6.53 17.5 2.04 12 2.04Z"/></svg>`
+        };
+
+        let currentLang = 'es'; // Idioma por defecto asegurado
+
+        function applyLanguage(lang) {
+            currentLang = lang;
+            
+            // Loop a traves de todos los elementos con data-es/data-en y actualizarlos
+            document.querySelectorAll('[data-es]').forEach(el => {
+                const text = el.getAttribute(`data-${lang}`);
+                if (text !== null) {
+                    if (el.tagName.toLowerCase() === 'p' && text.includes('<br>')) {
+                        el.innerHTML = text; // Permite saltos de linea en horas
+                    } else {
+                        el.textContent = text;
+                    }
+                }
+            });
+
+            // Update switch UI Colors
+            const esBtn = document.getElementById('lang-es');
+            const enBtn = document.getElementById('lang-en');
+            if (!esBtn || !enBtn) return;
+
+            if (lang === 'es') {
+                esBtn.style.fontWeight = '700'; esBtn.style.color = 'var(--color-secondary)';
+                enBtn.style.fontWeight = '400'; enBtn.style.color = 'var(--color-text-light)';
+            } else {
+                enBtn.style.fontWeight = '700'; enBtn.style.color = 'var(--color-secondary)';
+                esBtn.style.fontWeight = '400'; esBtn.style.color = 'var(--color-text-light)';
+            }
+        }
+
+        function updateUI(data) {
+            if (!data) return;
+
+            if (data.lang) {
+                applyLanguage(data.lang);
+            }
+
+            if (data.title) {
+                const navBrand = document.getElementById('nav-brand');
+                if (navBrand) navBrand.textContent = data.title;
+            }
+
+            if (data.logoImg) {
+                const logo = document.getElementById('hero-logo');
+                const favicon = document.getElementById('favicon');
+                if (logo) logo.src = data.logoImg;
+                if (favicon) favicon.href = data.logoImg;
+            }
+
+            // Mapeo seguro para no dañar las traducciones predeterminadas
+            const sections = {
+                'about-section': data.showAbout !== false,
+                'gallery-section': data.showGallery !== false,
+                'info-section': data.showInfo !== false,
+                'delivery-section': data.showDelivery !== false
+            };
+            Object.keys(sections).forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = sections[id] ? '' : 'none';
+            });
+
+            // Reconstruccion de botones Menutech
+            const cuid = data.cuid || '';
+            const ruid = data.ruid || '';
+
+            const ordersBtn = document.querySelector('menutech-orders');
+            if (ordersBtn && cuid) {
+                const newOrdersBtn = document.createElement('menutech-orders');
+                newOrdersBtn.setAttribute('cuid', cuid);
+                newOrdersBtn.setAttribute('ruid', ruid);
+                newOrdersBtn.setAttribute('background', '#16A34A');
+                newOrdersBtn.setAttribute('color', '#ffffff');
+                newOrdersBtn.setAttribute('data-glf-cuid', cuid);
+                newOrdersBtn.setAttribute('data-glf-ruid', ruid);
+                ordersBtn.parentNode.replaceChild(newOrdersBtn, ordersBtn);
+            }
+
+            const resWrapper = document.getElementById('hero-reservations-wrapper');
+            if (resWrapper && cuid) {
+                resWrapper.style.setProperty('display', (data.showReservations !== false) ? 'inline-block' : 'none', 'important');
+                const resBtn = resWrapper.querySelector('menutech-reservations');
+                if (resBtn) {
+                    const newResBtn = document.createElement('menutech-reservations');
+                    newResBtn.setAttribute('cuid', cuid);
+                    newResBtn.setAttribute('ruid', ruid);
+                    newResBtn.setAttribute('background', '#FBBF24');
+                    newResBtn.setAttribute('color', '#292524');
+                    newResBtn.setAttribute('data-glf-cuid', cuid);
+                    newResBtn.setAttribute('data-glf-ruid', ruid);
+                    newResBtn.setAttribute('data-glf-reservation', 'true');
+                    resBtn.parentNode.replaceChild(newResBtn, resBtn);
+                }
+            }
+
+            if (window.glfBindButtons) window.glfBindButtons();
+
+            // Imagenes
+            if (data.heroImg) {
+                const heroSection = document.getElementById('hero-section');
+                if (heroSection) heroSection.style.backgroundImage = `url('${data.heroImg}')`;
+            }
+            if (data.aboutImg1) document.getElementById('about-img-1').src = data.aboutImg1;
+            if (data.aboutImg2) document.getElementById('about-img-2').src = data.aboutImg2;
+            if (data.deliveryImg) document.getElementById('delivery-image').src = data.deliveryImg;
+
+            // Info de contacto (se asigna a data-en y respeta data-es)
+            if (data.info) {
+                const phoneEl = document.getElementById('info-phone');
+                const addressEl = document.getElementById('info-address');
+                const fPhone = document.getElementById('footer-phone');
+                const fAddress = document.getElementById('footer-address');
+
+                if (phoneEl) {
+                    phoneEl.setAttribute('data-en', data.info.phone);
+                    phoneEl.setAttribute('data-es', data.info.phone);
+                }
+                if (addressEl) {
+                    addressEl.setAttribute('data-en', data.info.address);
+                    addressEl.setAttribute('data-es', data.info.address);
+                }
+                if (fPhone) {
+                    fPhone.setAttribute('data-en', `Phone: ${data.info.phone}`);
+                    fPhone.setAttribute('data-es', `Teléfono: ${data.info.phone}`);
+                }
+                if (fAddress) {
+                    fAddress.setAttribute('data-en', data.info.address);
+                    fAddress.setAttribute('data-es', data.info.address);
+                }
+            }
+
+            // Redes Sociales
+            if (data.socials) {
+                const container = document.getElementById('social-icons');
+                if (container) {
+                    container.innerHTML = data.socials.map(s => `
+                        <a href="${s.url}" target="_blank" style="color: #d1d5db; transition: color 0.3s;" onmouseover="this.style.color='#FBBF24'" onmouseout="this.style.color='#d1d5db'">
+                            ${SOCIAL_ICONS[s.platform] || ''}
+                        </a>
+                    `).join('');
+                }
+            }
+
+            // Galeria
+            if (data.gallery) {
+                const container = document.getElementById('gallery-container');
+                if (container) {
+                    container.innerHTML = data.gallery.map(img => `
+                        <img src="${img}" class="gallery-img" alt="Gallery Image">
+                    `).join('');
+                }
+            }
+
+            // Aplicamos idioma final para que todo cuadre
+            applyLanguage(currentLang);
+        }
+
+        window.addEventListener('message', (event) => {
+            if (event.data.type === 'UPDATE_CONTENT') {
+                updateUI(event.data.data);
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.MENU_TECH_STATE) {
+                updateUI(window.MENU_TECH_STATE);
+            }
+
+            // Botones de traducción (Fix aplicado)
+            const esBtn = document.getElementById('lang-es');
+            const enBtn = document.getElementById('lang-en');
+            if (esBtn) esBtn.addEventListener('click', () => applyLanguage('es'));
+            if (enBtn) enBtn.addEventListener('click', () => applyLanguage('en'));
+            
+            applyLanguage('es'); // Forzar Español por default en la carga inicial
+        });
+
+        // Toggle Menú Móvil
+        const navbarToggler = document.getElementById('navbar-toggler');
+        const navMenu = document.getElementById('nav-menu');
+
+        navbarToggler.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            const icons = navbarToggler.querySelectorAll('.toggler-icon');
+            icons.forEach((icon, index) => {
+                if (navMenu.classList.contains('active')) {
+                    if (index === 0) icon.style.transform = 'rotate(45deg) translate(5px, 5px)';
+                    else if (index === 1) icon.style.opacity = '0';
+                    else if (index === 2) icon.style.transform = 'rotate(-45deg) translate(5px, -5px)';
+                } else {
+                    icon.style.transform = 'none';
+                    icon.style.opacity = '1';
+                }
+            });
+        });
+
+        // Efecto scroll en barra de navegación
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.style.padding = '10px 0';
+                navbar.style.boxShadow = '0 4px 15px rgba(0, 0, 0, 0.2)';
+            } else {
+                navbar.style.padding = '15px 0';
+                navbar.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            }
+        });
+
+        // Desplazamiento suave para anclas
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if (this.getAttribute('href') !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        navMenu.classList.remove('active'); // Ocultar menú en móvil tras clic
+                    }
+                }
+            });
+        });
+
+        // Animaciones de fundido (Fade-in)
+        const observerOptions = { root: null, rootMargin: '0px', threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.content-section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'all 0.6s ease-out';
+            observer.observe(section);
+        });
+
+        document.querySelector('.hero').style.opacity = '1';
+        document.querySelector('.hero').style.transform = 'translateY(0)';
+
+    </script>
+</body>
+</html>
